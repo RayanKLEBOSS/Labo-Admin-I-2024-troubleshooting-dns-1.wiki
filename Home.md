@@ -53,6 +53,7 @@ D’après tous les indices recueillis précédemment, il apparaît que le probl
 # 4. Proposition de solution
 Pour regler ce probleme, il faut juste changer l'adresse ip qui était 192.168.1.0 par la bonne adresse donc 192.168.0.0 .
 
-<img width="801" height="577" alt="image" src="https://github.com/user-attachments/assets/ba70adb3-2e27-4b71-ab56-4a356fa75d05" />
+<img width="833" height="591" alt="image" src="https://github.com/user-attachments/assets/ca43caa1-c99b-4b4b-9d67-913617967363" />
 
-maintenant, nous pouvons ping google.
+
+maintenant, nous pouvons ping **www.google.com** et aussi ping **www.woodytoys.lab** .
