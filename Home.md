@@ -37,33 +37,25 @@ Pour commencer, on va regarder si les clients ont bien une addresse ip en utilis
 - ping 8.8.8.8 : ça fonctionne bien
 - maintenant on ping www.google.com : ça ne fonctionne pas
 
-j'ai aussi essayer de faire la commande dig pour avoir des informations supplémentaire.
+J'ai aussi essayer de faire la commande dig pour avoir des informations supplémentaire.
 
 <img width="1174" height="856" alt="image" src="https://github.com/user-attachments/assets/0af62464-ba23-4463-aef4-d204e6cbb07c" />
+
+Nous pouvons aussi verifier si le problème n'est pas le processus dns qui n'est pas allumer.
+
+Et comme on peut le voir, named -g est bien dans cette liste donc on peut enlever ça de nos problème.
+<img width="864" height="597" alt="image" src="https://github.com/user-attachments/assets/d952a94a-c35a-4ec6-8784-6f706b884215" />
 
 
 # 3. Identification et description du problème
 
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
+D’après tous les indices recueillis précédemment, il apparaît que le problème vient du service DNS. Celui-ci est bien activé, mais toutes les requêtes DNS échouent. Nous allons donc examiner le fichier de configuration du résolveur named.conf. Une fois à l’intérieur, on constate que le paramètre allow-recursion est incorrect car il autorise les requêtes provenant du réseau 192.168.1.0 au lieu de celles venant du réseau de l’entreprise, 192.168.0.0.
+<img width="833" height="899" alt="image" src="https://github.com/user-attachments/assets/4f539ae4-212f-4ff2-abc9-9e77c3f1e2ac" />
 
-1.Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
-
-Exemple fictif et non technique :
-
-- Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-
-- J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-
-- Hypothèse : mon fils a mangé le chocolat.
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident.
-
-2.Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
 
 # 4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
+Pour regler ce probleme, il faut juste changer l'adresse ip qui était 192.168.1.0 par la bonne adresse donc 192.168.0.0 .
 
-- Expliquez les changements effectués pour rétablir l'état attendu du système.
-- Validez votre résolution :
-* donnez les commandes à utiliser pour prouver que le bug est résolu.
-* montrer une preuve (screenshot) que c'est bien le cas
+<img width="801" height="577" alt="image" src="https://github.com/user-attachments/assets/ba70adb3-2e27-4b71-ab56-4a356fa75d05" />
 
+maintenant, nous pouvons ping google.
