@@ -22,22 +22,19 @@ le directeur de woodytoys.lab se plaint de problèmes de connexion Internet ou d
 
 ## Liste des outils :
 
-- ping --> test de connectivité
+- ping 
 
-- ip a --> verifier les configuration ip de tous les hôtes
+- ip a 
 
-- dig --> permet de recupérer des infos DNS d'un nom de domaine.
+- dig 
 
-- ps -A --> verification des processus actifs
+- ps -A 
 
-- nano --> modifier un fichier
+- nano 
 
-Pour commencer, on va regarder si les clients ont bien une addresse ip en utilisant la commande **ip a**.Après ça, on vérifie leur accès au réseau en lançant Wireshark et en faisant deux test : 
- 
-- ping 8.8.8.8 : ça fonctionne bien
-- maintenant on ping www.google.com : ça ne fonctionne pas
+Pour commencer, on va regarder si les clients ont bien une addresse ip en utilisant la commande **ip a**. nous fesons deux test pour voir si l ip et le nom de domaine communique bien par rapport à www.google.com, le premier **ping 8.8.8.8** fonctionne bien mais quand je fais **ping www.google.com** ça ne fonctionne pas.
 
-J'ai aussi essayer de faire la commande dig pour avoir des informations supplémentaire.
+Pour voir un peu plus d information, j'ai utiliser la commande dig.
 
 <img width="1174" height="856" alt="image" src="https://github.com/user-attachments/assets/0af62464-ba23-4463-aef4-d204e6cbb07c" />
 
@@ -49,7 +46,7 @@ Et comme on peut le voir, named -g est bien dans cette liste donc on peut enleve
 
 # 3. Identification et description du problème
 
-D’après tous les indices recueillis précédemment, il apparaît que le problème vient du service DNS. Celui-ci est bien activé, mais toutes les requêtes DNS échouent. Nous allons donc examiner le fichier de configuration du résolveur named.conf. Une fois à l’intérieur, on constate que le paramètre allow-recursion est incorrect car il autorise les requêtes provenant du réseau 192.168.1.0 au lieu de celles venant du réseau de l’entreprise, 192.168.0.0.
+D’après tous les indices recueillis précédemment, il apparaît que le problème vient du service DNS. Celui-ci est bien activé, mais toutes les requêtes DNS échouent. Nous allons donc examiner le fichier de configuration du résolveur named.conf. Une fois à l’intérieur, on constate que le paramètre allow-recursion est incorrect car il autorise les requêtes provenant du réseau 192.168.1.0 au lieu de celles venant du réseau de l’entreprise 192.168.0.0.
 <img width="833" height="899" alt="image" src="https://github.com/user-attachments/assets/4f539ae4-212f-4ff2-abc9-9e77c3f1e2ac" />
 
 
