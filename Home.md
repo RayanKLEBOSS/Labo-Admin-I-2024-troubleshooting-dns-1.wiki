@@ -32,7 +32,7 @@ le directeur de woodytoys.lab se plaint de problèmes de connexion Internet ou d
 
 - nano 
 
-Pour commencer, on va regarder si les clients ont bien une addresse ip en utilisant la commande **ip a**. nous fesons deux test pour voir si l ip et le nom de domaine communique bien par rapport à www.google.com, le premier **ping 8.8.8.8** fonctionne bien mais quand je fais **ping www.google.com** ça ne fonctionne pas.
+Pour commencer, on va regarder si les clients ont bien une adresse ip en utilisant la commande **ip a**. nous faisons deux test pour voir si l ip et le nom de domaine communique bien par rapport à www.google.com, le premier **ping 8.8.8.8** fonctionne bien mais quand nous faisons **ping www.google.com** ça ne fonctionne pas.
 
 Pour voir un peu plus d information, j'ai utiliser la commande dig.
 
